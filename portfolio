@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nishtha -- Performance Marketer & AI Automation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      background-color: #0C0C0C;
+      font-family: 'Kanit', sans-serif;
+      color: #D7E2EA;
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+    .hero-heading {
+      background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .contact-btn {
+      background: linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%);
+      box-shadow: 0px 4px 4px rgba(181, 1, 167, 0.25), 4px 4px 12px #7721B1 inset;
+      outline: 2px solid #FFFFFF;
+      outline-offset: -3px;
+    }
+    /* Portrait Styling */
+    .hero-portrait-wrap {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      width: 340px;
+      touch-action: pan-y;
+    }
+    @media (min-width: 640px) { .hero-portrait-wrap { width: 440px; } }
+    @media (min-width: 768px) { .hero-portrait-wrap { width: 520px; } }
+    @media (min-width: 1024px) { .hero-portrait-wrap { width: clamp(540px, 72vh, 44vw); } }
+
+    .hero-portrait-inner {
+      position: relative;
+      will-change: transform;
+    }
+    .hero-portrait-inner img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    #faceGl {
+      position: absolute;
+      left: -35%;
+      top: -35%;
+      width: 170%;
+      height: 170%;
+      pointer-events: none;
+    }
+    #faceProps {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #faceFly, #faceHand {
+      position: absolute;
+      opacity: 0;
+      transition: opacity .2s;
+      transform: translate(-50%, -50%);
+    }
+    #faceFly { width: 6%; fill: #111; }
+    #faceFly .wing {
+      fill: rgba(220, 235, 255, .7);
+      transform-origin: 16px 15px;
+      animation: flap .05s linear infinite alternate;
+    }
+    #faceFly .wing.r { animation-direction: alternate-reverse; }
+    @keyframes flap {
+      from { transform: rotate(-16deg); }
+      to { transform: rotate(16deg); }
+    }
+    #faceHand {
+      width: 11%;
+      fill: #fff;
+      stroke: #0c0c0c;
+      stroke-width: 1.4;
+      stroke-linejoin: round;
+    }
+    #faceHand .grab { display: none; }
+    #faceHand.shut .open { display: none; }
+    #faceHand.shut .grab { display: block; }
+
+    /* Fade-in animation */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .reveal-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sticky cards */
+    .sticky-card {
+      position: sticky;
+      transition: transform 0.2s ease-out;
+    }
+
+    /* Project visual card */
+    .proj-shot-box {
+      position: relative;
+      overflow: hidden;
+      border-radius: 32px;
+      background: #111318;
+      border: 1px solid rgba(215, 226, 234, 0.14);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+    }
+    @media (min-width: 768px) {
+      .proj-shot-box {
+        border-radius: 42px;
+      }
+    }
+    .proj-shot-box:hover {
+      transform: translateY(-3px);
+      border-color: rgba(182, 0, 168, 0.55);
+    }
+
+    /* n8n Dot Grid Background */
+    .n8n-grid {
+      background-color: #16181d;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0C0C0C; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #B600A8; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0C0C0C] text-[#D7E2EA]">
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 1: HERO SECTION WITH LIVING PORTRAIT                          -->
+  <!-- ===================================================================== -->
+  <section id="hero" class="relative h-screen flex flex-col justify-between select-none" style="overflow-x: clip;">
+    <div class="relative z-20">
+      <nav class="reveal-up flex items-center justify-between px-6 md:px-10 pt-6 md:pt-8">
+        <a href="#about" class="cursor-pointer text-[#D7E2EA] font-medium uppercase tracking-wider text-sm md:text-lg lg:text-[1.4rem] hover:opacity-70 transition-opacity duration-200">About</a>
+        <a href="#services" class="cursor-pointer text-[#D7E2EA] font-medium uppercase tracking-wider text-sm md:text-lg lg:text-[1.4rem] hover:opacity-70 transition-opacity duration-200">Services</a>
+        <a href="#projects" class="cursor-pointer text-[#D7E2EA] font-medium uppercase tracking-wider text-sm md:text-lg lg:text-[1.4rem] hover:opacity-70 transition-opacity duration-200">Projects</a>
+        <button type="button" onclick="openContactModal()" class="cursor-pointer text-[#D7E2EA] font-medium uppercase tracking-wider text-sm md:text-lg lg:text-[1.4rem] hover:opacity-70 transition-opacity duration-200">Contact</button>
+      </nav>
+
+      <div class="overflow-hidden px-3 sm:px-5 md:px-8">
+        <h1 class="reveal-up hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full text-center text-[11.2vw] sm:text-[11.6vw] md:text-[12vw] lg:text-[12.4vw] mt-6 sm:mt-4 md:-mt-3" style="transition-delay: 0.15s;">
+          Hi, i'm nishtha
+        </h1>
+      </div>
+    </div>
+
+    <div class="hero-portrait-wrap" id="magnetWrap">
+      <div class="hero-portrait-inner" id="magnetInner">
+        <div class="relative">
+          <img
+            id="faceFallback"
+            src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261031_040619_2f6f349e-a4a7-40db-8e9b-03b6acd8b99a.png&w=1024&q=92"
+            alt="Nishtha Portrait"
+            onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80'; this.style.borderRadius='50%';"
+          />
+          <canvas id="faceGl" aria-hidden="true"></canvas>
+          <div id="faceProps" aria-hidden="true">
+            <svg id="faceFly" viewBox="0 0 32 32">
+              <path class="wing" d="M15 15C12 9.500 4.500 8.500 2 13c2.500 4.500 10 4.500 13 2z" />
+              <path class="wing r" d="M17 15c3-5.500 10.500-6.500 13-2-2.500 4.500-10 4.500-13 2z" />
+              <ellipse cx="16" cy="19.500" rx="4" ry="6.500" />
+              <circle cx="16" cy="11.500" r="3.300" />
+            </svg>
+            <svg id="faceHand" viewBox="0 0 32 32">
+              <path class="open" d="M10.500 16.500V8.200a1.800 1.800 0 0 1 3.600 0V14v-8a1.800 1.800 0 0 1 3.600 0V14 7a1.800 1.800 0 0 1 3.600 0v8-5a1.800 1.800 0 0 1 3.600 0v10.500c0 5-3.400 8.500-8.400 8.500-3.600 0-5.700-1.600-7.600-4.600l-3.500-5.600c-.6-1 .1-2.200 1.200-2.400 1-.2 1.900.2 2.600 1z" />
+              <path class="grab" d="M10.500 17v-3.300a1.800 1.800 0 0 1 3.600 0V14v-1.800a1.800 1.800 0 0 1 3.600 0V14v-1.300a1.800 1.800 0 0 1 3.600 0V14v-.3a1.800 1.800 0 0 1 3.600 0v6.800c0 5-3.400 8.500-8.400 8.500-3.600 0-5.700-1.600-7.600-4.600l-2.300-3.700c-.6-1 .1-2.200 1.200-2.400 1-.2 1.900.2 2.700 1z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative z-20 flex justify-between items-end px-6 md:px-10 pb-7 sm:pb-8 md:pb-10">
+      <p class="reveal-up text-[#D7E2EA] font-light uppercase tracking-wide leading-snug max-w-[180px] sm:max-w-[250px] md:max-w-[300px]" style="font-size: clamp(0.75rem, 1.35vw, 1.35rem); transition-delay: 0.3s;">
+        a 20-year-old performance marketer scaling brands with ai &amp; n8n automations
+      </p>
+
+      <div class="magnet-wrap inline-block" data-padding="45" data-strength="4.5">
+        <button type="button" onclick="openContactModal()" class="contact-btn relative cursor-pointer rounded-full text-white font-medium uppercase tracking-widest px-8 py-3 sm:px-10 sm:py-3.5 md:px-12 md:py-4 text-xs sm:text-sm md:text-base transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]">
+          Contact Me
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 2: CONTENT-SPECIFIC MARQUEE SHOWCASE                          -->
+  <!-- ===================================================================== -->
+  <section id="marqueeSection" class="bg-[#0C0C0C] pt-24 sm:pt-32 md:pt-40 pb-10 flex flex-col gap-4" style="overflow-x: clip;">
+    <div id="marqueeRow1" class="flex gap-4 w-max" style="will-change: transform;"></div>
+    <div id="marqueeRow2" class="flex gap-4 w-max" style="will-change: transform;"></div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 3: ABOUT SECTION                                              -->
+  <!-- ===================================================================== -->
+  <section id="about" class="relative min-h-screen flex flex-col items-center justify-center px-5 sm:px-8 md:px-10 py-20 bg-[#0C0C0C]" style="overflow-x: clip;">
+    <div class="pointer-events-none select-none absolute top-[4%] left-[1%] sm:left-[2%] md:left-[4%] z-0">
+      <img src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/moon_icon.11395d36.png" onerror="this.style.display='none'" alt="3D Moon" class="w-[120px] sm:w-[160px] md:w-[210px] h-auto object-contain" />
+    </div>
+    <div class="pointer-events-none select-none absolute bottom-[8%] left-[3%] sm:left-[6%] md:left-[10%] z-0">
+      <img src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png" onerror="this.style.display='none'" alt="3D Abstract Object" class="w-[100px] sm:w-[140px] md:w-[180px] h-auto object-contain" />
+    </div>
+    <div class="pointer-events-none select-none absolute top-[4%] right-[1%] sm:right-[2%] md:right-[4%] z-0">
+      <img src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png" onerror="this.style.display='none'" alt="3D Lego Block" class="w-[120px] sm:w-[160px] md:w-[210px] h-auto object-contain" />
+    </div>
+    <div class="pointer-events-none select-none absolute bottom-[8%] right-[3%] sm:right-[6%] md:right-[10%] z-0">
+      <img src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png" onerror="this.style.display='none'" alt="3D Group Sculpture" class="w-[130px] sm:w-[170px] md:w-[220px] h-auto object-contain" />
+    </div>
+
+    <div class="relative z-10 flex flex-col items-center">
+      <div class="flex flex-col items-center gap-10 sm:gap-14 md:gap-16">
+        <h2 class="reveal-up hero-heading font-black uppercase leading-none tracking-tight text-center" style="font-size: clamp(3rem, 12vw, 160px);">
+          About me
+        </h2>
+
+        <p id="animatedBioText" class="text-[#D7E2EA] font-medium text-center leading-relaxed max-w-[560px]" style="font-size: clamp(1rem, 2vw, 1.35rem);"></p>
+      </div>
+
+      <div class="mt-16 sm:mt-20 md:mt-24">
+        <div class="magnet-wrap inline-block" data-padding="45" data-strength="4.5">
+          <button type="button" onclick="openContactModal()" class="contact-btn relative cursor-pointer rounded-full text-white font-medium uppercase tracking-widest px-8 py-3 sm:px-10 sm:py-3.5 md:px-12 md:py-4 text-xs sm:text-sm md:text-base transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]">
+            Contact Me
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 4: SERVICES SECTION                                           -->
+  <!-- ===================================================================== -->
+  <section id="services" class="relative bg-[#FFFFFF] text-[#0C0C0C] rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] px-5 sm:px-8 md:px-10 py-20 sm:py-28 md:py-36 pb-28 sm:pb-36 md:pb-44">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12 lg:gap-16 items-start">
+      <div class="w-full lg:w-[38%] lg:sticky lg:top-28 flex flex-col gap-6">
+        <div>
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#0C0C0C]/15 text-xs font-medium uppercase tracking-widest text-[#0C0C0C]/70 mb-4">
+            <span class="text-[#B600A8]">✦</span>
+            <span>What I Do Best</span>
+          </div>
+
+          <h2 class="text-[#0C0C0C] font-black uppercase leading-[0.9] tracking-tight" style="font-size: clamp(3.2rem, 7vw, 6.5rem);">
+            Services
+          </h2>
+        </div>
+
+        <p class="text-sm sm:text-base font-light text-[#0C0C0C]/65 max-w-sm leading-relaxed">
+          Scroll down or click any service to explore how I combine performance marketing with custom AI &amp; n8n automation pipelines.
+        </p>
+
+        <div class="mt-2 sm:mt-4 p-5 rounded-3xl bg-[#0C0C0C]/[0.03] border border-[#0C0C0C]/10 flex flex-col gap-3">
+          <div class="flex items-center justify-between text-xs uppercase tracking-widest font-semibold">
+            <span class="text-[#0C0C0C]/50">Active Discipline</span>
+            <span id="serviceCounter" class="text-[#B600A8] font-bold">01 / 05</span>
+          </div>
+
+          <div id="activeServiceName" class="text-lg sm:text-xl font-bold uppercase tracking-wide text-[#0C0C0C] truncate">
+            Performance Marketing
+          </div>
+
+          <div class="w-full h-1.5 rounded-full bg-[#0C0C0C]/10 overflow-hidden mt-1">
+            <div id="serviceProgressBar" class="h-full rounded-full transition-all duration-150" style="width: 20%; background: linear-gradient(90deg, #B600A8 0%, #7621B0 60%, #BE4C00 100%);"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="servicesList" class="w-full lg:w-[62%] flex flex-col"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 5: PROJECTS SECTION (LIVE DASHBOARDS & n8n WORKFLOW DIAGRAMS) -->
+  <!-- ===================================================================== -->
+  <section id="projects" class="relative bg-[#0C0C0C] rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-12 md:-mt-14 z-10 px-5 sm:px-8 md:px-10 pt-20 sm:pt-28 md:pt-32 pb-24 sm:pb-32">
+    <h2 class="reveal-up hero-heading font-black uppercase text-center leading-none tracking-tight mb-14 sm:mb-20 md:mb-24" style="font-size: clamp(3rem, 12vw, 160px);">
+      Projects
+    </h2>
+
+    <div id="projectsContainer" class="relative flex flex-col gap-8"></div>
+
+    <footer class="max-w-6xl mx-auto mt-16 sm:mt-24 pt-10 border-t border-[#D7E2EA]/15 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <span class="hero-heading font-black uppercase text-2xl sm:text-3xl tracking-tight">Nishtha</span>
+        <span class="text-[#D7E2EA]/40 text-xs sm:text-sm uppercase tracking-widest">— Performance Marketer &amp; AI Automation</span>
+      </div>
+
+      <div class="magnet-wrap inline-block" data-padding="45" data-strength="4.5">
+        <button type="button" onclick="openContactModal()" class="contact-btn relative cursor-pointer rounded-full text-white font-medium uppercase tracking-widest px-8 py-3 sm:px-10 sm:py-3.5 md:px-12 md:py-4 text-xs sm:text-sm md:text-base transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]">
+          Contact Me
+        </button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- CONTACT MODAL                                                         -->
+  <!-- ===================================================================== -->
+  <div id="contactModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4" onclick="closeContactModal()">
+    <div class="relative w-full max-w-lg rounded-[36px] border-2 border-[#D7E2EA]/30 bg-[#0C0C0C] p-7 sm:p-9 text-[#D7E2EA] shadow-2xl" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeContactModal()" aria-label="Close modal" class="cursor-pointer absolute top-6 right-6 w-10 h-10 rounded-full border border-[#D7E2EA]/30 flex items-center justify-center text-[#D7E2EA] hover:bg-[#D7E2EA]/10 transition-colors">
+        ✕
+      </button>
+
+      <div class="flex items-center gap-2 text-xs uppercase tracking-widest text-[#BBCCD7]/70 mb-2">
+        <span class="text-[#B600A8]">✦</span>
+        <span>Growth &amp; Automation Inquiry</span>
+      </div>
+      <h3 class="hero-heading font-black uppercase text-3xl sm:text-4xl tracking-tight mb-6">
+        Work with Nishtha
+      </h3>
+
+      <div id="contactSuccess" class="hidden py-12 flex flex-col items-center text-center gap-4">
+        <div class="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl">✓</div>
+        <p class="text-xl font-medium uppercase tracking-wider text-white">Message Received</p>
+        <p id="contactSuccessMsg" class="text-sm text-[#D7E2EA]/70 max-w-xs"></p>
+      </div>
+
+      <form id="contactForm" onsubmit="handleContactSubmit(event)" class="flex flex-col gap-4">
+        <div>
+          <label class="block text-xs uppercase tracking-widest text-[#D7E2EA]/70 mb-1.5">Your Name</label>
+          <input id="contactName" type="text" required placeholder="Alex Sharma" class="w-full rounded-2xl bg-white/5 border border-[#D7E2EA]/20 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#B600A8]" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-widest text-[#D7E2EA]/70 mb-1.5">Email Address</label>
+          <input id="contactEmail" type="email" required placeholder="alex@brand.com" class="w-full rounded-2xl bg-white/5 border border-[#D7E2EA]/20 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#B600A8]" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-widest text-[#D7E2EA]/70 mb-1.5">Discipline</label>
+          <select id="contactServiceSelect" class="w-full rounded-2xl bg-[#161616] border border-[#D7E2EA]/20 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#B600A8]"></select>
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-widest text-[#D7E2EA]/70 mb-1.5">Campaign or Workflow Brief</label>
+          <textarea id="contactMessage" rows="3" placeholder="Tell me about your ad spend goals, SEO targets, or n8n automation workflow..." class="w-full rounded-2xl bg-white/5 border border-[#D7E2EA]/20 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#B600A8]"></textarea>
+        </div>
+        <button type="submit" class="contact-btn mt-2 cursor-pointer w-full rounded-full py-3.5 text-white font-medium uppercase tracking-widest text-sm flex items-center justify-center gap-2 transition-transform hover:scale-[1.01] active:scale-[0.99]">
+          <span>Send Inquiry</span>
+          <span>➤</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PROJECT CASE STUDY MODAL                                              -->
+  <!-- ===================================================================== -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4" onclick="closeProjectModal()">
+    <div id="projectModalBody" class="relative w-full max-w-4xl rounded-[40px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-6 sm:p-8 text-[#D7E2EA] shadow-2xl max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. MARQUEE CARDS — CUSTOM BUILT FOR PERFORMANCE MARKETING & n8n AI
+    // =========================================================================
+    const MARQUEE_ROW1_CARDS = [
+      {
+        badge: 'META ADS ENGINE',
+        accent: '#3b82f6',
+        bg: 'linear-gradient(135deg, #071326 0%, #0f2547 100%)',
+        title: '+328% ROAS',
+        subtitle: 'Fenomeno E-Commerce Scaling',
+        pills: ['$7.39 Cost / Purchase', '$33,671 Ad Spend', 'Advantage+ Funnel'],
+        chartColor: '#60a5fa'
+      },
+      {
+        badge: 'n8n AI WORKFLOW',
+        accent: '#a855f7',
+        bg: 'linear-gradient(135deg, #160b24 0%, #26123d 100%)',
+        title: 'Autonomous AI Agent',
+        subtitle: 'Drive Trigger → OpenAI → Sheets',
+        pills: ['Zero Manual Entry', 'Live Revenue Calc', 'Apify Scraper Sync'],
+        chartColor: '#c084fc'
+      },
+      {
+        badge: 'GOOGLE ADS SHOPPING',
+        accent: '#eab308',
+        bg: 'linear-gradient(135deg, #1f1705 0%, #332508 100%)',
+        title: '+200% ROAS',
+        subtitle: 'High-Intent Search & PMax',
+        pills: ['$27.60 Cost / Purchase', '$6,791 Budget', 'Smart Bidding'],
+        chartColor: '#facc15'
+      },
+      {
+        badge: 'TWILIO + n8n VOICE AI',
+        accent: '#10b981',
+        bg: 'linear-gradient(135deg, #051f17 0%, #0a3628 100%)',
+        title: '< 5s Lead Recovery',
+        subtitle: 'Missed-Call Auto-SMS Pipeline',
+        pills: ['Twilio Webhook', 'Auto-SMS Reply', 'Google Sheets Log'],
+        chartColor: '#34d399'
+      },
+      {
+        badge: 'SCRATCH TO SCALE',
+        accent: '#f97316',
+        bg: 'linear-gradient(135deg, #241005 0%, #3b1908 100%)',
+        title: '$12.2K in 30 Days',
+        subtitle: '4.91x ROAS From Zero Data',
+        pills: ['Creative Testing', 'Cold to Warm Loop', 'Profitable Day 3'],
+        chartColor: '#fb923c'
+      }
+    ];
+
+    const MARQUEE_ROW2_CARDS = [
+      {
+        badge: 'D2C SUPPLEMENT SCALE',
+        accent: '#10b981',
+        bg: 'linear-gradient(135deg, #061c14 0%, #0d3325 100%)',
+        title: 'A$195K Sales • 5.44x',
+        subtitle: '16.8x Brand ROAS • 1,638 Orders',
+        pills: ['A$36K Total Spend', 'High-LTV Retention', 'Full-Funnel Ads'],
+        chartColor: '#34d399'
+      },
+      {
+        badge: 'CLAUDE AI SMS AGENT',
+        accent: '#ec4899',
+        bg: 'linear-gradient(135deg, #240818 0%, #3b0d27 100%)',
+        title: '24/7 SMS Qualifier',
+        subtitle: 'Conversation Memory & Handover',
+        pills: ['Claude AI Node', 'Instant Team Alerts', 'CRM Auto-Tagging'],
+        chartColor: '#f472b6'
+      },
+      {
+        badge: 'TELEHEALTH LEAD GEN',
+        accent: '#06b6d4',
+        bg: 'linear-gradient(135deg, #061c24 0%, #0b303d 100%)',
+        title: '3.5x Monthly Leads',
+        subtitle: '60 → 211 Leads on Same Budget',
+        pills: ['-71.5% Cost/Conv', '122 Direct Calls', 'CRO Landing Page'],
+        chartColor: '#22d3ee'
+      },
+      {
+        badge: 'ORGANIC SEO GROWTH',
+        accent: '#8b5cf6',
+        bg: 'linear-gradient(135deg, #130b29 0%, #201245 100%)',
+        title: 'Compounding Traffic',
+        subtitle: 'Technical SEO & Topic Clusters',
+        pills: ['Core Web Vitals', 'High-Intent Keywords', 'Zero Ad-Tax'],
+        chartColor: '#a78bfa'
+      },
+      {
+        badge: 'FULL-STACK GROWTH',
+        accent: '#f43f5e',
+        bg: 'linear-gradient(135deg, #24070e 0%, #3b0c17 100%)',
+        title: 'Ads + AI Automation',
+        subtitle: 'Acquire Fast, Convert Automatically',
+        pills: ['Meta + Google Ads', 'n8n Backend', 'Predictable Scale'],
+        chartColor: '#fb7185'
+      }
+    ];
+
+    function buildMarqueeCardHTML(card) {
+      return `
+        <div class="w-[410px] h-[255px] rounded-[28px] p-6 shrink-0 border border-white/10 flex flex-col justify-between relative overflow-hidden select-none" style="background: ${card.bg};">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest" style="background: ${card.accent}22; color: ${card.chartColor}; border: 1px solid ${card.accent}44;">
+              ${card.badge}
+            </span>
+            <span class="w-2.5 h-2.5 rounded-full animate-pulse" style="background: ${card.chartColor};"></span>
+          </div>
+
+          <div class="my-auto">
+            <div class="text-3xl sm:text-4xl font-black text-white tracking-tight leading-none">${card.title}</div>
+            <div class="text-sm text-white/70 font-normal mt-1.5">${card.subtitle}</div>
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            <svg viewBox="0 0 300 32" class="w-full h-7 overflow-visible">
+              <defs>
+                <linearGradient id="g-${card.badge.replace(/\s+/g,'')}" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="${card.chartColor}" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="${card.chartColor}" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M0,28 Q45,24 85,18 T170,12 T245,6 L300,2 L300,32 L0,32 Z" fill="url(#g-${card.badge.replace(/\s+/g,'')})"/>
+              <path d="M0,28 Q45,24 85,18 T170,12 T245,6 L300,2" fill="none" stroke="${card.chartColor}" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <div class="flex flex-wrap gap-1.5">
+              ${card.pills.map(p => `<span class="px-2.5 py-0.5 rounded-full bg-black/45 border border-white/10 text-[10px] font-medium text-white/85 uppercase tracking-wider">${p}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const row1El = document.getElementById('marqueeRow1');
+    const row2El = document.getElementById('marqueeRow2');
+    row1El.innerHTML = [...MARQUEE_ROW1_CARDS, ...MARQUEE_ROW1_CARDS, ...MARQUEE_ROW1_CARDS].map(buildMarqueeCardHTML).join('');
+    row2El.innerHTML = [...MARQUEE_ROW2_CARDS, ...MARQUEE_ROW2_CARDS, ...MARQUEE_ROW2_CARDS].map(buildMarqueeCardHTML).join('');
+
+    // =========================================================================
+    // 2. SERVICES DATA
+    // =========================================================================
+    const SERVICES_DATA = [
+      {
+        number: '01',
+        name: 'Performance Marketing',
+        description: 'Data-driven paid acquisition and full-funnel growth strategies built to maximize ROAS (up to 5.44x+), lower CPA by 70%+, and scale revenue predictably.',
+        tags: ['5.44x ROAS Scaling', '-71.5% CPA Reduction', 'Full-Funnel Growth'],
+      },
+      {
+        number: '02',
+        name: 'Google Ads',
+        description: 'High-intent Search, Performance Max, and E-Commerce Shopping campaigns engineered with precision conversion tracking and smart bidding (+200% ROAS).',
+        tags: ['E-Commerce PMax', '+200% ROAS', 'Smart Bidding'],
+      },
+      {
+        number: '03',
+        name: 'Meta Ads',
+        description: 'Scroll-stopping Facebook & Instagram ad funnels combining creative testing, retargeting loops, and Advantage+ scaling ($12.2K sales at 4.91x ROAS in 30 days).',
+        tags: ['+328% ROAS', '$7.39 Cost/Purchase', 'Advantage+ Scaling'],
+      },
+      {
+        number: '04',
+        name: 'SEO',
+        description: 'Technical site audits, high-converting keyword architecture, and authority-building content strategies that drive compounding organic traffic.',
+        tags: ['Technical Audits', 'Keyword Clusters', 'Organic Compounding'],
+      },
+      {
+        number: '05',
+        name: 'AI & n8n Automations',
+        description: 'Custom n8n AI agents and webhook pipelines for automated revenue reporting, Twilio missed-call recovery, and instant SMS lead qualification.',
+        tags: ['n8n AI Agents', 'Missed-Call Recovery', 'SMS Lead Qualifier'],
+      },
+    ];
+
+    // =========================================================================
+    // 3. PROJECTS DATA
+    // =========================================================================
+    const PROJECTS_DATA = [
+      {
+        number: '01',
+        category: 'Meta & Google Ads • E-Commerce',
+        name: 'Paid Ads ROAS Engine',
+        highlights: [
+          { metric: '+328%', label: 'Facebook Ads ROAS' },
+          { metric: '+200%', label: 'Google Ads ROAS' },
+          { metric: '4.91x', label: '30-Day Scratch Scale' },
+        ],
+        summary: 'Full-funnel E-Commerce paid acquisition across Meta & Google Ads. Scaled Fenomeno Facebook Ads to +328% ROAS ($7.39 Cost Per Purchase on $33,671 budget), Google Ads to +200% ROAS ($27.60 CPA), and built a brand from scratch to $12.2K in sales at 4.91x ROAS in 30 days.',
+        tools: ['Meta Ads Manager', 'Google Ads E-Com', 'ROAS Optimization', 'Creative Testing'],
+        leftTopHTML: `
+          <div class="w-full h-full p-5 sm:p-6 flex flex-col justify-between" style="background: linear-gradient(145deg, #07152b 0%, #0d2242 100%);">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-md bg-blue-500/20 text-blue-300 text-[10px] font-bold uppercase tracking-wider">Google Ads • E-Com</span>
+              <span class="text-xs font-bold text-yellow-400">Budget: $6,791</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 my-auto">
+              <div>
+                <div class="text-2xl sm:text-3xl font-black text-yellow-400 leading-none">+200%</div>
+                <div class="text-[11px] text-white/70 mt-1">ROAS Achieved</div>
+              </div>
+              <div>
+                <div class="text-2xl sm:text-3xl font-black text-white leading-none">$27.60</div>
+                <div class="text-[11px] text-white/70 mt-1">Cost / Purchase</div>
+              </div>
+            </div>
+            <div class="h-10 w-full flex items-end gap-1.5 pt-2 border-t border-white/10">
+              <div class="flex-1 bg-blue-500/40 rounded-t h-[35%]"></div>
+              <div class="flex-1 bg-blue-500/55 rounded-t h-[50%]"></div>
+              <div class="flex-1 bg-blue-500/70 rounded-t h-[65%]"></div>
+              <div class="flex-1 bg-yellow-400/80 rounded-t h-[85%]"></div>
+              <div class="flex-1 bg-yellow-400 rounded-t h-[100%]"></div>
+            </div>
+          </div>
+        `,
+        leftBottomHTML: `
+          <div class="w-full h-full p-5 sm:p-6 flex flex-col justify-between" style="background: linear-gradient(145deg, #061f14 0%, #0b3322 100%);">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">Built From Scratch</span>
+              <span class="text-xs font-semibold text-emerald-300">30 Days</span>
+            </div>
+            <div class="my-auto">
+              <div class="text-3xl sm:text-4xl font-black text-emerald-400 leading-none">$12.2K</div>
+              <div class="text-xs sm:text-sm text-white/80 font-medium mt-1">Total Store Sales • <span class="text-emerald-300 font-bold">4.91x ROAS</span></div>
+            </div>
+            <svg viewBox="0 0 240 48" class="w-full h-12">
+              <path d="M0,44 C40,42 70,34 110,24 C150,14 190,10 240,4" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="240" cy="4" r="4" fill="#34d399"/>
+            </svg>
+          </div>
+        `,
+        rightMainHTML: `
+          <div class="w-full h-full p-6 sm:p-8 flex flex-col justify-between" style="background: linear-gradient(155deg, #081226 0%, #102347 55%, #1d1035 100%);">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center font-black text-white text-sm">f</span>
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-white">Fenomeno E-Commerce</div>
+                  <div class="text-[11px] text-blue-300">Meta Ads Manager • Verified Scale</div>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold">ACTIVE SCALE</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 my-6">
+              <div class="p-4 rounded-2xl bg-black/40 border border-white/10">
+                <div class="text-[11px] uppercase tracking-wider text-white/60">ROAS</div>
+                <div class="text-2xl sm:text-4xl font-black text-yellow-400 mt-1">+328%</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-black/40 border border-white/10">
+                <div class="text-[11px] uppercase tracking-wider text-white/60">Cost / Purchase</div>
+                <div class="text-2xl sm:text-4xl font-black text-emerald-400 mt-1">$7.39</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-black/40 border border-white/10">
+                <div class="text-[11px] uppercase tracking-wider text-white/60">Ad Spend</div>
+                <div class="text-2xl sm:text-4xl font-black text-white mt-1">$33.6K</div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-black/45 border border-white/10 p-4 flex flex-col gap-2.5 text-xs">
+              <div class="flex justify-between text-white/50 uppercase text-[10px] tracking-wider pb-1 border-b border-white/10">
+                <span>Campaign Set</span>
+                <span>Purchases</span>
+                <span>CPA</span>
+                <span>ROAS</span>
+              </div>
+              <div class="flex justify-between items-center text-white">
+                <span class="font-medium text-blue-300">CBO_Winner_Scale_01</span>
+                <span>2,140</span>
+                <span class="text-emerald-400 font-bold">$6.92</span>
+                <span class="text-yellow-400 font-bold">4.42x</span>
+              </div>
+              <div class="flex justify-between items-center text-white">
+                <span class="font-medium text-blue-300">Retargeting_DPA_7D</span>
+                <span>1,415</span>
+                <span class="text-emerald-400 font-bold">$7.84</span>
+                <span class="text-yellow-400 font-bold">4.15x</span>
+              </div>
+              <div class="flex justify-between items-center text-white">
+                <span class="font-medium text-blue-300">Advantage+_Broad_US</span>
+                <span>1,001</span>
+                <span class="text-emerald-400 font-bold">$7.41</span>
+                <span class="text-yellow-400 font-bold">4.28x</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        number: '02',
+        category: 'AI & n8n Workflows • Voice & SMS Agents',
+        name: 'n8n AI Automation Suite',
+        highlights: [
+          { metric: '24/7', label: 'AI Lead Qualification' },
+          { metric: '< 5s', label: 'Missed-Call SMS Recovery' },
+          { metric: '100%', label: 'Automated Reporting' },
+        ],
+        summary: 'Production-grade n8n automation architecture combining OpenAI & Claude AI Agents with Twilio webhooks and Google Sheets. Includes Missed-Call Recovery (v2), SMS Lead Qualification with conversation memory and human handover detection, and automated Drive-to-Sheets revenue extraction.',
+        tools: ['n8n Workflows', 'OpenAI & Claude AI', 'Twilio Webhooks', 'Google Sheets API'],
+        leftTopHTML: `
+          <div class="w-full h-full p-5 flex flex-col justify-between n8n-grid">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-md bg-purple-500/25 text-purple-300 text-[10px] font-bold uppercase tracking-wider">n8n Workflow v2</span>
+              <span class="text-[11px] text-emerald-400 font-semibold">● Active</span>
+            </div>
+            <div class="text-sm sm:text-base font-bold text-white">Missed-Call Recovery Pipeline</div>
+            <div class="flex items-center justify-between gap-1.5 text-[10px] font-semibold">
+              <div class="px-2.5 py-2 rounded-xl bg-[#232730] border border-purple-400/40 text-white text-center flex-1">Twilio Hook</div>
+              <span class="text-white/50">→</span>
+              <div class="px-2.5 py-2 rounded-xl bg-[#232730] border border-emerald-400/40 text-emerald-300 text-center flex-1">Sheets Config</div>
+              <span class="text-white/50">→</span>
+              <div class="px-2.5 py-2 rounded-xl bg-[#232730] border border-sky-400/40 text-sky-300 text-center flex-1">Auto-SMS</div>
+            </div>
+          </div>
+        `,
+        leftBottomHTML: `
+          <div class="w-full h-full p-5 flex flex-col justify-between n8n-grid">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-md bg-amber-500/25 text-amber-300 text-[10px] font-bold uppercase tracking-wider">Claude AI Agent</span>
+              <span class="text-[11px] text-white/60">Memory + Handover</span>
+            </div>
+            <div>
+              <div class="text-base sm:text-lg font-bold text-white">SMS Lead Qualification AI</div>
+              <div class="text-xs text-white/65 mt-0.5">Qualifies inbound SMS, checks handover intent &amp; alerts sales team</div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-[10px] font-semibold">
+              <div class="p-2 rounded-xl bg-[#232730] border border-amber-400/40 text-amber-200 text-center">Claude Qualifier</div>
+              <div class="p-2 rounded-xl bg-[#232730] border border-pink-400/40 text-pink-200 text-center">Session Memory</div>
+              <div class="p-2 rounded-xl bg-[#232730] border border-emerald-400/40 text-emerald-200 text-center">Instant Alert</div>
+            </div>
+          </div>
+        `,
+        rightMainHTML: `
+          <div class="w-full h-full p-6 sm:p-8 flex flex-col justify-between n8n-grid">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-orange-500/20 border border-orange-400/40 text-orange-300 text-[11px] font-bold uppercase tracking-wider">n8n Production Canvas</span>
+                <h4 class="text-xl sm:text-2xl font-black text-white mt-2">Autonomous Revenue &amp; AI Agent</h4>
+              </div>
+              <span class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold">24 Executions / Day</span>
+            </div>
+
+            <div class="my-auto py-4 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex-1 p-3 rounded-2xl bg-[#22252e] border-2 border-emerald-400/60 shadow-lg">
+                  <div class="text-[10px] uppercase text-emerald-400 font-bold">Trigger</div>
+                  <div class="text-xs sm:text-sm font-bold text-white mt-0.5">Google Drive</div>
+                </div>
+                <div class="text-white/40 font-bold">━━▶</div>
+                <div class="flex-1 p-3 rounded-2xl bg-[#22252e] border-2 border-amber-400/60 shadow-lg">
+                  <div class="text-[10px] uppercase text-amber-400 font-bold">Code Node</div>
+                  <div class="text-xs sm:text-sm font-bold text-white mt-0.5">JS Revenue Calc</div>
+                </div>
+                <div class="text-white/40 font-bold">━━▶</div>
+                <div class="flex-1 p-3 rounded-2xl bg-[#22252e] border-2 border-purple-400/80 shadow-lg">
+                  <div class="text-[10px] uppercase text-purple-300 font-bold">LangChain</div>
+                  <div class="text-xs sm:text-sm font-bold text-white mt-0.5">OpenAI Agent</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5 pl-6">
+                <div class="p-2.5 rounded-xl bg-[#1b1e26] border border-white/15 text-center">
+                  <div class="text-[10px] text-sky-400 font-bold">Chat Model</div>
+                  <div class="text-xs text-white font-medium">GPT-4o / Claude</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[#1b1e26] border border-white/15 text-center">
+                  <div class="text-[10px] text-pink-400 font-bold">HTTP Tool</div>
+                  <div class="text-xs text-white font-medium">Apify Scraper</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[#1b1e26] border border-emerald-400/40 text-center">
+                  <div class="text-[10px] text-emerald-400 font-bold">Output Sync</div>
+                  <div class="text-xs text-white font-medium">Google Sheets</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-black/50 border border-white/10 flex items-center justify-between text-xs">
+              <span class="text-white/75">Automated P&amp;L extraction, competitor scraping &amp; live KPI sheet updates</span>
+              <span class="text-emerald-400 font-bold shrink-0 ml-2">0 Errors</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        number: '03',
+        category: 'D2C & Lead Gen • Conversion Scaling',
+        name: 'High-ROAS Brand & Lead Scale',
+        highlights: [
+          { metric: '5.44x', label: 'Supplement Store ROAS' },
+          { metric: '3.5x', label: 'Telehealth Leads (Same Budget)' },
+          { metric: '-71.5%', label: 'Cost Per Conversion' },
+        ],
+        summary: 'High-efficiency performance campaigns across D2C E-Commerce and Healthcare Lead Gen. Generated A$195K in sales from A$36K spend (5.44x overall ROAS, 16.8x brand ROAS, 1,638 conversions) for a supplement brand, and scaled a Telehealth Clinic from 60 to 211 monthly leads (-71.5% CPA) on the exact same budget.',
+        tools: ['Performance Marketing', 'Conversion Rate Optimization', 'Call Tracking', 'Funnel Analytics'],
+        leftTopHTML: `
+          <div class="w-full h-full p-5 sm:p-6 flex flex-col justify-between" style="background: linear-gradient(145deg, #071b24 0%, #0d3242 100%);">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 text-[10px] font-bold uppercase tracking-wider">Telehealth Lead Gen</span>
+              <span class="text-xs font-bold text-emerald-400">-71.5% CPA</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 my-auto">
+              <div>
+                <div class="text-2xl sm:text-3xl font-black text-cyan-300 leading-none">60 → 211</div>
+                <div class="text-[11px] text-white/70 mt-1">Monthly Leads (3.5x)</div>
+              </div>
+              <div>
+                <div class="text-2xl sm:text-3xl font-black text-white leading-none">122</div>
+                <div class="text-[11px] text-white/70 mt-1">Direct Phone Calls</div>
+              </div>
+            </div>
+            <div class="text-[11px] text-cyan-200/80 pt-2 border-t border-white/10">Achieved on the exact same monthly ad spend</div>
+          </div>
+        `,
+        leftBottomHTML: `
+          <div class="w-full h-full p-5 sm:p-6 flex flex-col justify-between" style="background: linear-gradient(145deg, #1b0b29 0%, #2d1245 100%);">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-md bg-purple-500/20 text-purple-300 text-[10px] font-bold uppercase tracking-wider">Brand + Non-Brand</span>
+              <span class="text-xs font-bold text-purple-300">1,638 Orders</span>
+            </div>
+            <div class="my-auto">
+              <div class="text-3xl sm:text-4xl font-black text-purple-300 leading-none">16.8x ROAS</div>
+              <div class="text-xs sm:text-sm text-white/80 mt-1">High-Intent Brand Search Capture</div>
+            </div>
+            <div class="w-full bg-white/10 h-2.5 rounded-full overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-purple-400 to-pink-400" style="width: 88%;"></div>
+            </div>
+          </div>
+        `,
+        rightMainHTML: `
+          <div class="w-full h-full p-6 sm:p-8 flex flex-col justify-between" style="background: linear-gradient(155deg, #071c15 0%, #0d3326 55%, #162408 100%);">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">D2C Supplement Brand</span>
+                <h4 class="text-xl sm:text-2xl font-black text-white mt-2">A$195K Revenue From A$36K Spend</h4>
+              </div>
+              <span class="text-2xl sm:text-3xl font-black text-emerald-400">5.44x</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 my-5">
+              <div class="p-4 rounded-2xl bg-black/40 border border-white/10">
+                <div class="text-[11px] uppercase tracking-wider text-white/60">Total Sales</div>
+                <div class="text-xl sm:text-3xl font-black text-emerald-400 mt-1">A$195K</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-black/40 border border-white/10">
+                <div class="text-[11px] uppercase tracking-wider text-white/60">Ad Spend</div>
+                <div class="text-xl sm:text-3xl font-black text-white mt-1">A$36K</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-black/40 border border-white/10">
+                <div class="text-[11px] uppercase tracking-wider text-white/60">Conversions</div>
+                <div class="text-xl sm:text-3xl font-black text-yellow-400 mt-1">1,638</div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-black/45 border border-white/10 p-4">
+              <div class="flex justify-between text-xs text-white/70 mb-2">
+                <span>Conversion Value Trajectory</span>
+                <span class="text-emerald-400 font-bold">+444% Net Return</span>
+              </div>
+              <svg viewBox="0 0 360 70" class="w-full h-16">
+                <defs>
+                  <linearGradient id="suppGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#34d399" stop-opacity="0.4"/>
+                    <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0,62 Q60,55 120,44 T240,22 T360,6 L360,70 L0,70 Z" fill="url(#suppGrad)"/>
+                <path d="M0,62 Q60,55 120,44 T240,22 T360,6" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        `
+      },
+    ];
+
+    // =========================================================================
+    // INITIALIZE ANIMATED BIO TEXT
+    // =========================================================================
+    const bioString = "Hi, I'm Nishtha — a 20-year-old performance marketer obsessed with AI and intelligent systems. I build custom n8n workflows and automated marketing pipelines while scaling brands through Google Ads, Meta Ads, and SEO. Let's automate your growth and scale smarter together!";
+    const bioContainer = document.getElementById('animatedBioText');
+    const bioChars = [];
+    bioString.split(' ').forEach((word, wIdx, arr) => {
+      const wordSpan = document.createElement('span');
+      wordSpan.className = 'inline-block whitespace-nowrap';
+      word.split('').forEach((ch) => {
+        const charSpan = document.createElement('span');
+        charSpan.textContent = ch;
+        charSpan.style.opacity = '0.2';
+        charSpan.style.transition = 'opacity 0.1s linear';
+        wordSpan.appendChild(charSpan);
+        bioChars.push(charSpan);
+      });
+      bioContainer.appendChild(wordSpan);
+      if (wIdx < arr.length - 1) {
+        bioContainer.appendChild(document.createTextNode(' '));
+      }
+    });
+
+    // =========================================================================
+    // INITIALIZE SERVICES SECTION
+    // =========================================================================
+    const servicesListEl = document.getElementById('servicesList');
+    const contactSelectEl = document.getElementById('contactServiceSelect');
+    let hoveredServiceIdx = null;
+    let scrollServiceIdx = 0;
+
+    SERVICES_DATA.forEach((service, idx) => {
+      const opt = document.createElement('option');
+      opt.value = service.name;
+      opt.textContent = `${service.number} — ${service.name}`;
+      contactSelectEl.appendChild(opt);
+
+      const row = document.createElement('div');
+      row.className = 'service-row group relative py-9 sm:py-12 md:py-14 px-4 sm:px-7 rounded-[32px] transition-all duration-300 cursor-pointer';
+      row.innerHTML = `
+        <div class="absolute top-0 left-4 right-4 h-[1px] bg-[#0C0C0C]/12 overflow-hidden">
+          <div class="service-line h-full w-full origin-left transition-transform duration-500 scale-x-0" style="background: linear-gradient(90deg, #B600A8, #7621B0, #BE4C00);"></div>
+        </div>
+        <div class="service-inner flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 sm:gap-8 transition-all duration-300 opacity-45">
+          <div class="flex items-start sm:items-center gap-5 sm:gap-9">
+            <span class="service-num font-black leading-none shrink-0 select-none transition-all duration-300" style="font-size: clamp(3rem, 7.5vw, 96px); color: #0C0C0C;">
+              ${service.number}
+            </span>
+            <div class="flex flex-col gap-2.5">
+              <h3 class="font-bold uppercase text-[#0C0C0C] leading-tight tracking-wide" style="font-size: clamp(1.2rem, 2.2vw, 2rem);">
+                ${service.name}
+              </h3>
+              <p class="font-light text-[#0C0C0C]/75 leading-relaxed max-w-xl" style="font-size: clamp(0.9rem, 1.3vw, 1.1rem);">
+                ${service.description}
+              </p>
+              <div class="service-tags overflow-hidden flex flex-wrap gap-2 transition-all duration-300 max-h-0 opacity-0">
+                ${service.tags.map(t => `<span class="px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wider bg-[#0C0C0C] text-white">${t}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="service-arrow hidden sm:flex w-12 h-12 rounded-full border border-[#0C0C0C]/20 items-center justify-center shrink-0 transition-all duration-300">
+            ↗
+          </div>
+        </div>
+        ${idx === SERVICES_DATA.length - 1 ? '<div class="absolute bottom-0 left-4 right-4 h-[1px] bg-[#0C0C0C]/12"></div>' : ''}
+      `;
+
+      row.addEventListener('mouseenter', () => {
+        hoveredServiceIdx = idx;
+        updateServicesHighlight();
+      });
+      row.addEventListener('mouseleave', () => {
+        hoveredServiceIdx = null;
+        updateServicesHighlight();
+      });
+      row.addEventListener('click', () => openContactModal(service.name));
+      servicesListEl.appendChild(row);
+    });
+
+    function updateServicesHighlight() {
+      const current = hoveredServiceIdx !== null ? hoveredServiceIdx : scrollServiceIdx;
+      const rows = document.querySelectorAll('.service-row');
+      rows.forEach((row, i) => {
+        const active = i === current;
+        row.style.backgroundColor = active ? 'rgba(182, 0, 168, 0.04)' : 'transparent';
+        row.querySelector('.service-line').style.transform = active ? 'scaleX(1)' : 'scaleX(0)';
+        const inner = row.querySelector('.service-inner');
+        inner.style.opacity = active ? '1' : '0.45';
+        inner.style.transform = active ? 'translateX(10px)' : 'translateX(0px)';
+
+        const numEl = row.querySelector('.service-num');
+        if (active) {
+          numEl.style.background = 'linear-gradient(135deg, #18011F 0%, #B600A8 50%, #BE4C00 100%)';
+          numEl.style.webkitBackgroundClip = 'text';
+          numEl.style.webkitTextFillColor = 'transparent';
+        } else {
+          numEl.style.background = 'none';
+          numEl.style.webkitTextFillColor = '#0C0C0C';
+        }
+
+        const tagsEl = row.querySelector('.service-tags');
+        tagsEl.style.maxHeight = active ? '80px' : '0px';
+        tagsEl.style.opacity = active ? '1' : '0';
+        tagsEl.style.marginTop = active ? '6px' : '0px';
+
+        const arrowEl = row.querySelector('.service-arrow');
+        arrowEl.style.transform = active ? 'rotate(45deg) scale(1.08)' : 'rotate(0deg) scale(0.92)';
+        arrowEl.style.backgroundColor = active ? '#0C0C0C' : 'transparent';
+        arrowEl.style.color = active ? '#FFFFFF' : '#0C0C0C';
+      });
+
+      document.getElementById('serviceCounter').textContent = `${SERVICES_DATA[current].number} / 0${SERVICES_DATA.length}`;
+      document.getElementById('activeServiceName').textContent = SERVICES_DATA[current].name;
+    }
+    updateServicesHighlight();
+
+    // =========================================================================
+    // INITIALIZE PROJECTS SECTION
+    // =========================================================================
+    const projectsContainer = document.getElementById('projectsContainer');
+    PROJECTS_DATA.forEach((proj, idx) => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'min-h-[85vh] flex items-start justify-center';
+      wrapper.innerHTML = `
+        <div class="sticky-card w-full max-w-6xl rounded-[40px] sm:rounded-[50px] md:rounded-[60px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 sm:p-6 md:p-8 shadow-2xl" style="top: calc(4.5rem + ${idx * 26}px); transform-origin: top center;">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-5 sm:mb-7 px-2 sm:px-4">
+            <div class="flex items-center gap-4 sm:gap-8">
+              <span class="font-black text-[#D7E2EA] leading-none select-none" style="font-size: clamp(2.6rem, 7vw, 96px);">
+                ${proj.number}
+              </span>
+              <div class="flex flex-col">
+                <span class="text-xs sm:text-sm uppercase tracking-widest text-[#B600A8] font-semibold">${proj.category}</span>
+                <h3 class="font-medium uppercase text-[#D7E2EA] leading-tight tracking-wide" style="font-size: clamp(1.1rem, 2.4vw, 2.2rem);">${proj.name}</h3>
+              </div>
+            </div>
+            <button type="button" onclick="openProjectModal(${idx})" class="cursor-pointer rounded-full border-2 border-[#D7E2EA] text-[#D7E2EA] font-medium uppercase tracking-widest px-8 py-3 sm:px-10 sm:py-3.5 text-sm sm:text-base hover:bg-[#D7E2EA] hover:text-[#0C0C0C] transition-colors duration-200 whitespace-nowrap">
+              Live Project ↗
+            </button>
+          </div>
+
+          <div class="flex flex-col md:flex-row gap-3 sm:gap-4 md:gap-5">
+            <div class="w-full md:w-[42%] flex flex-col gap-3 sm:gap-4 md:gap-5">
+              <div class="proj-shot-box cursor-pointer" onclick="openProjectModal(${idx})" style="height: clamp(185px, 21vw, 260px);">
+                ${proj.leftTopHTML}
+              </div>
+
+              <div class="proj-shot-box cursor-pointer" onclick="openProjectModal(${idx})" style="height: clamp(205px, 24vw, 310px);">
+                ${proj.leftBottomHTML}
+              </div>
+            </div>
+
+            <div class="w-full md:w-[58%]">
+              <div class="proj-shot-box cursor-pointer h-full" onclick="openProjectModal(${idx})" style="min-height: clamp(320px, 42vw, 590px);">
+                ${proj.rightMainHTML}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      projectsContainer.appendChild(wrapper);
+    });
+
+    // =========================================================================
+    // SCROLL EFFECTS
+    // =========================================================================
+    const marqueeSec = document.getElementById('marqueeSection');
+    const aboutSec = document.getElementById('about');
+    const servicesSec = document.getElementById('services');
+
+    function handleScrollEffects() {
+      const scrollY = window.scrollY;
+      const vh = window.innerHeight;
+
+      if (marqueeSec) {
+        const rect = marqueeSec.getBoundingClientRect();
+        const sectionTop = rect.top + scrollY;
+        const offset = (scrollY - sectionTop + vh) * 0.3;
+        row1El.style.transform = `translateX(${offset - 220}px)`;
+        row2El.style.transform = `translateX(${-(offset - 220)}px)`;
+      }
+
+      if (aboutSec && bioChars.length) {
+        const rect = aboutSec.getBoundingClientRect();
+        const progress = Math.min(1, Math.max(0, (vh * 0.8 - rect.top) / (rect.height * 0.6)));
+        const activeCount = Math.floor(progress * bioChars.length);
+        bioChars.forEach((el, idx) => {
+          el.style.opacity = idx <= activeCount ? '1' : '0.2';
+        });
+      }
+
+      if (servicesSec) {
+        const rect = servicesSec.getBoundingClientRect();
+        const scrollable = rect.height - vh * 0.5;
+        const progress = Math.min(1, Math.max(0, (vh * 0.25 - rect.top) / scrollable));
+        document.getElementById('serviceProgressBar').style.width = `${Math.max(10, progress * 100)}%`;
+        const nextIdx = Math.min(SERVICES_DATA.length - 1, Math.max(0, Math.floor(progress * SERVICES_DATA.length)));
+        if (nextIdx !== scrollServiceIdx) {
+          scrollServiceIdx = nextIdx;
+          updateServicesHighlight();
+        }
+      }
+    }
+    window.addEventListener('scroll', handleScrollEffects, { passive: true });
+    handleScrollEffects();
+
+    // =========================================================================
+    // MAGNETIC BUTTON EFFECT
+    // =========================================================================
+    const magnets = document.querySelectorAll('.magnet-wrap');
+    window.addEventListener('mousemove', (e) => {
+      magnets.forEach((el) => {
+        const padding = Number(el.dataset.padding || 45);
+        const strength = Number(el.dataset.strength || 4.5);
+        const rect = el.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = Math.abs(cx - e.clientX);
+        const dy = Math.abs(cy - e.clientY);
+
+        if (dx < rect.width / 2 + padding && dy < rect.height / 2 + padding) {
+          el.style.transition = 'transform 0.3s ease-out';
+          el.style.transform = `translate3d(${(e.clientX - cx) / strength}px, ${(e.clientY - cy) / strength}px, 0)`;
+        } else {
+          el.style.transition = 'transform 0.6s ease-in-out';
+          el.style.transform = 'translate3d(0px, 0px, 0px)';
+        }
+      });
+    }, { passive: true });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.reveal-up').forEach((el) => {
+        setTimeout(() => el.classList.add('visible'), 50);
+      });
+    });
+
+    // =========================================================================
+    // MODALS LOGIC
+    // =========================================================================
+    function openContactModal(serviceName) {
+      if (serviceName) {
+        contactSelectEl.value = serviceName;
+      }
+      document.getElementById('contactForm').classList.remove('hidden');
+      document.getElementById('contactSuccess').classList.add('hidden');
+      document.getElementById('contactModal').classList.remove('hidden');
+    }
+
+    function closeContactModal() {
+      document.getElementById('contactModal').classList.add('hidden');
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value;
+      document.getElementById('contactForm').classList.add('hidden');
+      document.getElementById('contactSuccess').classList.remove('hidden');
+      document.getElementById('contactSuccessMsg').textContent = `Thank you, ${name}. Nishtha will review your growth & automation goals within 24 hours.`;
+      setTimeout(() => {
+        document.getElementById('contactForm').reset();
+        closeContactModal();
+      }, 1800);
+    }
+
+    function openProjectModal(idx) {
+      const proj = PROJECTS_DATA[idx];
+      const body = document.getElementById('projectModalBody');
+      body.innerHTML = `
+        <button type="button" onclick="closeProjectModal()" aria-label="Close" class="cursor-pointer absolute top-6 right-6 w-10 h-10 rounded-full border border-[#D7E2EA]/40 flex items-center justify-center text-[#D7E2EA] hover:bg-[#D7E2EA]/10 transition-colors">✕</button>
+        <div class="flex items-baseline gap-4 mb-4">
+          <span class="font-black text-4xl sm:text-5xl text-[#D7E2EA]">${proj.number}</span>
+          <div>
+            <span class="text-xs uppercase tracking-widest text-[#B600A8] font-semibold block">${proj.category}</span>
+            <h3 class="text-2xl sm:text-3xl font-medium uppercase tracking-wide text-white">${proj.name}</h3>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 mb-5">
+          ${proj.highlights.map(h => `
+            <div class="rounded-2xl bg-white/[0.04] border border-[#D7E2EA]/15 p-3.5 text-center">
+              <div class="text-xl sm:text-2xl font-black text-emerald-400">${h.metric}</div>
+              <div class="text-[11px] uppercase tracking-wider text-[#D7E2EA]/60 mt-0.5">${h.label}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <p class="text-sm sm:text-base font-light text-[#D7E2EA]/85 leading-relaxed mb-5">${proj.summary}</p>
+
+        <div class="flex flex-wrap gap-2 mb-6">
+          ${proj.tools.map(t => `<span class="px-3.5 py-1 rounded-full border border-[#D7E2EA]/25 text-xs uppercase tracking-wider text-[#D7E2EA]">${t}</span>`).join('')}
+        </div>
+
+        <div class="flex flex-col gap-4 mb-6">
+          <div class="rounded-[28px] overflow-hidden border border-[#D7E2EA]/15">
+            ${proj.rightMainHTML}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="rounded-[28px] overflow-hidden border border-[#D7E2EA]/15 min-h-[200px]">
+              ${proj.leftTopHTML}
+            </div>
+            <div class="rounded-[28px] overflow-hidden border border-[#D7E2EA]/15 min-h-[200px]">
+              ${proj.leftBottomHTML}
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#D7E2EA]/15">
+          <span class="text-xs uppercase tracking-widest text-[#D7E2EA]/50">Verified Campaign &amp; Workflow Proof</span>
+          <button type="button" onclick="closeProjectModal(); openContactModal();" class="contact-btn cursor-pointer inline-flex items-center gap-2 rounded-full px-7 py-3 text-xs sm:text-sm font-medium uppercase tracking-widest text-white">
+            <span>Scale My Brand Like This ↗</span>
+          </button>
+        </div>
+      `;
+      document.getElementById('projectModal').classList.remove('hidden');
+    }
+
+    function closeProjectModal() {
+      document.getElementById('projectModal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // WEBGL SOFT-SHEET LIVING PORTRAIT ENGINE
+    // =========================================================================
+    (() => {
+      const P = 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_';
+      const SHEETW = innerWidth < 760 ? 640 : 1024;
+      const url = (id) => P + id + '.png&w=' + SHEETW + '&q=90';
+      const IDS = {
+        left: '20261031_041539_0c28e75d-625c-458f-8856-6b453a928025',
+        closed: '20261031_041538_8fc82176-77a6-4184-8f32-945745b2f221',
+        shock: '20261031_041539_ee462c23-6248-4ef8-83d4-807441048b67',
+        tongue: '20261031_041539_75259b31-bca1-4dcd-adb9-31a25fa07a11',
+        right: '20261031_041648_92b934ff-4d25-4e28-972f-cef1e88f054f',
+        downleft: '20261031_041648_94ec5df2-86e4-481d-a104-6604cd3ee36b',
+        upright: '20261031_041648_8de72dda-4c29-4d52-a259-acb682b21567',
+        up: '20261031_041648_736f4839-4571-4677-898f-c5f64bfeb525',
+        downright: '20261031_041649_eed87373-0d0c-4401-ab76-ad8da40421d3',
+        down: '20261031_041649_143660e6-f71a-4874-b97f-fb8890d5b1a1',
+        half: '20261031_041704_053e92a5-721a-4f93-86d8-631c1b8ea31a',
+        cross: '20261031_041705_dc163465-5cfa-40c1-8c43-76c5deb789a0',
+        angry: '20261031_041706_bc89f0b6-438d-46fc-86bd-d3ae08b1a561',
+        scrunch: '20261031_041706_87b48b08-cc37-4278-96c2-8ac49d48a165',
+        winkr: '20261031_041705_f622e78c-2c3d-4635-b4ac-bab0e5b2862a',
+        winkl: '20261031_041705_df901488-4988-4b29-9517-44d417ead6f2',
+        raised: '20261031_041705_53d6bed3-91ae-47f4-a306-6615fc30c3a7',
+        puff: '20261031_041721_69a2bd4b-a663-4638-9fe1-952d640726e5',
+        laugh: '20261031_041722_402f7a03-a57c-418c-a513-65d5ee89aecf',
+        yawn: '20261031_041726_3ccd0f66-112a-408b-870d-84a73b907211',
+        grin: '20261031_041722_14bedc29-1d7e-407f-800c-f8a584be9743',
+        cry: '20261031_041725_ab6d29ed-9c51-4d18-9a19-15161a42b914',
+        smug: '20261031_041726_941343db-f191-42e2-a20d-76471622963b',
+        scared: '20261031_041742_76d19aad-5f53-4657-bda1-ed0ba07d0919',
+        fish: '20261031_041738_1b8b311f-0b40-4014-9301-f855cadf7775',
+        blue: '20261031_041743_0d2ae3ce-1ef4-4e25-bde2-f850d836a452',
+        dizzy: '20261031_041739_d2d94cc6-c8a8-4948-b160-433b4ee8d335',
+        blonde: '20261031_041745_54be8d58-68ad-4cdc-b894-57f3820521fc',
+        pink: '20261031_041742_b07d9eeb-d0c2-4684-bd82-dd0a34faae70',
+        wind: '20261031_041748_a042c812-0a19-4c44-8e26-19ebba49d827',
+        sse: '20261031_041847_06cd56a3-85a3-428f-9761-40f0455fea28',
+        nnw: '20261031_041848_c954304f-6a0f-40e7-90a7-61e760ec3217',
+        ese: '20261031_041848_cf01800b-186c-4534-b3fa-839000a9ab40',
+        ene: '20261031_041848_5baf5c75-5af4-43cc-9e36-6d5bb7268cc9',
+        wnw: '20261031_041848_9b609e34-57f0-47f0-a733-270f3d487766',
+        ssw: '20261031_041848_08ae5fa2-0ba2-43b3-948c-dcde293d6957',
+        wsw: '20261031_041849_84482741-9730-4a28-be2f-e85c04206a2d',
+        ouch: '20261031_041903_1df48a13-6d25-42e4-9666-f762bc338f2a',
+        deadpan: '20261031_041904_18bc71c8-d88a-4c12-9e43-82b8ac222b00',
+        yawn1: '20261031_041904_3b68d48d-633a-4761-9af7-e574da308039',
+        yawn2: '20261031_041904_7027967a-59be-4eec-b6e1-6ec2255df748',
+        whistle1: '20261031_041905_03626778-4a7a-4bd8-9136-658e44c36fe3',
+        nne: '20261031_041903_73a000c6-37b6-48a1-a60a-628954160c41',
+        yawn4: '20261031_041905_66ce2f38-8e7d-4ade-b678-9020af378b08',
+        sneeze1: '20261031_041920_d4fee90e-7fb7-43ff-b378-bc549653f68d',
+        gum1: '20261031_041921_3c249ba4-f88e-49f5-b985-c7380ec5c91a',
+        gum2: '20261031_041922_8d65cee5-5d05-4c89-a3c9-8a397c060e04',
+        whistle2: '20261031_041920_ba051a0a-45bb-4004-b0e6-73d2cd519d71',
+        sneeze2: '20261031_041920_f30e74cb-21f3-4f11-8b9d-e4a1f469307e',
+        gum3: '20261031_041923_a427c4d9-f78a-41e5-acd6-91adc3c79025',
+        gumpop: '20261031_041926_358ed853-58d5-45c0-bcb6-f052169c6f2d',
+        hearts: '20261031_041938_b3929b4d-e3d9-4e5d-8cd0-7ec8ef5248ba',
+        stars: '20261031_041940_4128a9d8-9ce2-4b51-a8b7-84cdcb0b4f12',
+        snore: '20261031_041936_e5a6759e-7dd8-4425-a913-98ac6633603f',
+        shy: '20261031_041937_7f0eff0c-37ce-4d0c-9f5d-547d75e45e93',
+        sick: '20261031_041941_59aa6c28-2fc5-40d7-bb9a-699fd8539d59',
+        rest: '20261031_040619_2f6f349e-a4a7-40db-8e9b-03b6acd8b99a',
+      };
+
+      const RING = ['e','ene','ne','nne','n','nnw','nw','wnw','w','wsw','sw','ssw','s','sse','se','ese'];
+      const EYEFILE = {
+        e:'right', ene:'ene', ne:'upright', nne:'nne', n:'up', nnw:'nnw', nw:'wnw', wnw:'wnw',
+        w:'left', wsw:'wsw', sw:'downleft', ssw:'ssw', s:'down', sse:'sse', se:'downright', ese:'ese',
+        half:'half', closed:'closed'
+      };
+      const HAIRS = ['pink', 'blue', 'blonde'];
+      const OVER = 1.7, N = 72, M = N + 1, SPAN = OVER / N, ORIGIN = 0.5 - OVER / 2;
+      const WOBBLE = 2.3 * 2 * Math.PI, REACH = 0.085 / SPAN, C = REACH * WOBBLE, GAMMA = 2 * 0.14 * WOBBLE, NU = 0.2 * C;
+
+      const wrap = document.getElementById('magnetWrap');
+      const canvas = document.getElementById('faceGl');
+      const fly = document.getElementById('faceFly');
+      const hand = document.getElementById('faceHand');
+      if (!wrap || !canvas || !fly || !hand) return;
+
+      const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true });
+      if (!gl) return;
+
+      const VS = `attribute vec2 a, d; attribute float s; varying vec2 vUv; varying float vS;
+        uniform vec2 lean; uniform float overS;
+        void main(){ vUv = a; vS = s; vec2 p = a + d + lean; gl_Position = vec4(vec2(p.x-.5, .5-p.y)*2./overS, 0., 1.); }`;
+      const FS = `precision highp float; varying vec2 vUv; varying float vS;
+        uniform sampler2D faceA, faceB; uniform float fade;
+        void main(){
+          if(vUv.x<0.||vUv.y<0.||vUv.x>1.||vUv.y>1.){ gl_FragColor = vec4(0.); return; }
+          vec4 c = mix(texture2D(faceA,vUv), texture2D(faceB,vUv), fade);
+          if(c.a<.004){ gl_FragColor = vec4(0.); return; }
+          gl_FragColor = vec4(c.rgb*vS, c.a);
+        }`;
+      const sh = (t, s) => {
+        const o = gl.createShader(t);
+        gl.shaderSource(o, s);
+        gl.compileShader(o);
+        return o;
+      };
+      const pr = gl.createProgram();
+      gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS));
+      gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+      gl.linkProgram(pr);
+      gl.useProgram(pr);
+
+      const U = {
+        over_: gl.getUniformLocation(pr, 'overS'),
+        lean: gl.getUniformLocation(pr, 'lean'),
+        faceA: gl.getUniformLocation(pr, 'faceA'),
+        faceB: gl.getUniformLocation(pr, 'faceB'),
+        fade: gl.getUniformLocation(pr, 'fade'),
+      };
+      gl.uniform1f(U.over_, OVER);
+      gl.uniform1i(U.faceA, 0);
+      gl.uniform1i(U.faceB, 1);
+
+      const count = M * M, ux = new Float32Array(count), uy = new Float32Array(count), vx = new Float32Array(count), vy = new Float32Array(count);
+      const rest = new Float32Array(count * 2), dyn = new Float32Array(count * 3);
+      const sx = new Float32Array(count), sy = new Float32Array(count);
+      for (let j = 0, k = 0; j < M; j++)
+        for (let i = 0; i < M; i++) {
+          rest[k++] = ORIGIN + i * SPAN;
+          rest[k++] = ORIGIN + j * SPAN;
+        }
+      const idx = new Uint16Array(N * N * 6);
+      for (let j = 0, k = 0; j < N; j++)
+        for (let i = 0; i < N; i++) {
+          const a = j * M + i, b = a + 1, c = a + M, d = c + 1;
+          idx[k++] = a; idx[k++] = c; idx[k++] = b;
+          idx[k++] = b; idx[k++] = c; idx[k++] = d;
+        }
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, rest, gl.STATIC_DRAW);
+      const aa = gl.getAttribLocation(pr, 'a');
+      gl.enableVertexAttribArray(aa);
+      gl.vertexAttribPointer(aa, 2, gl.FLOAT, false, 0, 0);
+
+      const dynBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, dynBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, dyn, gl.DYNAMIC_DRAW);
+      const ad = gl.getAttribLocation(pr, 'd'), as = gl.getAttribLocation(pr, 's');
+      gl.enableVertexAttribArray(ad);
+      gl.vertexAttribPointer(ad, 2, gl.FLOAT, false, 12, 0);
+      gl.enableVertexAttribArray(as);
+      gl.vertexAttribPointer(as, 1, gl.FLOAT, false, 12, 8);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.clearColor(0, 0, 0, 0);
+
+      let brush = null;
+      function takeHold(u, v, radius = 0.22) {
+        const list = [];
+        for (let k = 0; k < count; k++) {
+          const dx = rest[k * 2] + ux[k] - u, dy = rest[k * 2 + 1] + uy[k] - v;
+          const w = Math.exp(-(dx * dx + dy * dy) / (radius * radius));
+          if (w > 0.02) list.push([k, w, ux[k], uy[k]]);
+        }
+        brush = { u, v, list, px: 0, py: 0 };
+      }
+
+      const GAP = SPAN * 0.34, lineA = new Float32Array(M), lineB = new Float32Array(M), lineP = new Float32Array(M);
+      function order(start, stride, field, base) {
+        for (let i = 0; i < M; i++) { const k = start + i * stride; lineP[i] = base[k] + field[k]; }
+        lineA[0] = lineP[0];
+        for (let i = 1; i < M; i++) lineA[i] = Math.max(lineP[i], lineA[i - 1] + GAP);
+        lineB[N] = lineP[N];
+        for (let i = N - 1; i >= 0; i--) lineB[i] = Math.min(lineP[i], lineB[i + 1] - GAP);
+        for (let i = 0; i < M; i++) { const k = start + i * stride; field[k] = (lineA[i] + lineB[i]) / 2 - base[k]; }
+      }
+      const restX = new Float32Array(count), restY = new Float32Array(count);
+      for (let k = 0; k < count; k++) { restX[k] = rest[k * 2]; restY[k] = rest[k * 2 + 1]; }
+      function untangle() {
+        for (let pass = 0; pass < 2; pass++) {
+          for (let j = 0; j < M; j++) order(j * M, 1, sx, restX);
+          for (let i = 0; i < M; i++) order(i, M, sy, restY);
+        }
+      }
+
+      const H = 1 / 240;
+      let simLeft = 0;
+      function step(dt) {
+        const c2 = C * C, wo2 = WOBBLE * WOBBLE;
+        for (let j = 1; j < N; j++)
+          for (let i = 1; i < N; i++) {
+            const k = j * M + i, l = k - 1, r = k + 1, t = k - M, b = k + M;
+            const lx = ux[l] + ux[r] + ux[t] + ux[b] - 4 * ux[k];
+            const ly = uy[l] + uy[r] + uy[t] + uy[b] - 4 * uy[k];
+            const lvx = vx[l] + vx[r] + vx[t] + vx[b] - 4 * vx[k];
+            const lvy = vy[l] + vy[r] + vy[t] + vy[b] - 4 * vy[k];
+            vx[k] += (c2 * lx - wo2 * ux[k] - GAMMA * vx[k] + NU * lvx) * dt;
+            vy[k] += (c2 * ly - wo2 * uy[k] - GAMMA * vy[k] + NU * lvy) * dt;
+          }
+        if (brush)
+          for (const [k, w, u0, v0] of brush.list) {
+            const K = 3000 * w, D = 90 * w;
+            vx[k] += ((u0 + brush.px * w - ux[k]) * K - vx[k] * D) * dt;
+            vy[k] += ((v0 + brush.py * w - uy[k]) * K - vy[k] * D) * dt;
+          }
+        for (let k = 0; k < count; k++) { ux[k] += vx[k] * dt; uy[k] += vy[k] * dt; }
+      }
+
+      function poke(u, v, dx, dy, radius = 0.09) {
+        for (let k = 0; k < count; k++) {
+          const ax = rest[k * 2] - u, ay = rest[k * 2 + 1] - v;
+          const w = Math.exp(-(ax * ax + ay * ay) / (radius * radius));
+          vx[k] += dx * w; vy[k] += dy * w;
+        }
+      }
+
+      const tex = {};
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      const load = (name) => new Promise((res) => {
+        const i = new Image();
+        i.crossOrigin = 'anonymous';
+        i.onload = () => res(i);
+        i.onerror = () => res(null);
+        i.src = url(IDS[name]);
+      });
+      function upload(name, img) {
+        const t = gl.createTexture();
+        gl.activeTexture(gl.TEXTURE5);
+        gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        tex[name] = t;
+      }
+
+      let alphaMap = null;
+      function hitMap(img) {
+        const a = document.createElement('canvas');
+        a.width = a.height = 128;
+        const ac = a.getContext('2d', { willReadFrequently: true });
+        ac.drawImage(img, 0, 0, 128, 128);
+        alphaMap = ac.getImageData(0, 0, 128, 128).data;
+      }
+
+      const ZONES = {
+        hover: { eyeL: 'winkl', eyeR: 'winkr', nose: 'cross' },
+        tap: { brow: 'angry', eyeL: 'ouch', eyeR: 'ouch', nose: 'shock', mouth: 'tongue', cheek: 'puff', chin: 'laugh' }
+      };
+      const zoneAt = (u, v) => {
+        const a = (u - 0.505) / 0.225, b = (v - 0.485) / 0.33;
+        if (a * a + b * b > 1 || v < 0.23) return 'hair';
+        if (v < 0.385) return 'brow';
+        if (Math.abs(v - 0.455) < 0.05 && u > 0.33 && u < 0.455) return 'eyeL';
+        if (Math.abs(v - 0.455) < 0.05 && u > 0.545 && u < 0.67) return 'eyeR';
+        if (Math.abs(u - 0.5) < 0.055 && v < 0.6) return 'nose';
+        if (v > 0.6 && v < 0.71 && Math.abs(u - 0.5) < 0.1) return 'mouth';
+        return v > 0.71 ? 'chin' : 'cheek';
+      };
+
+      let ready = false, last = performance.now();
+      let pu = 0.5, pv = 0.5, onHead = false, zone = null, zoneSince = 0;
+      let awake = false, pressed = false, downAt = 0, downU = 0, downV = 0, lastX = 0, lastY = 0;
+      let moodFace = null, moodUntil = 0, hairI = -1;
+      let faceA = 'rest', faceB = 'rest', fadeT = 0, fadeMs = 1;
+      let logical = 'rest', logicalMs = 70, eyeNow = 'rest', eyeNowMs = 40;
+      let nextBlink = 0, blinkStep = -1, blinkT = 0;
+      let leanX = 0, leanY = 0, lvX = 0, lvY = 0;
+
+      const fileOf = (cell) => cell === 'rest' ? 'rest' : EYEFILE[cell];
+      const setFace = (n, ms) => { logical = n; logicalMs = ms; };
+      const setEye = (cell, ms) => { if (tex[fileOf(cell)]) { eyeNow = cell; eyeNowMs = ms; } };
+      function show(n, ms, now) {
+        if (!tex[n] || n === faceB) return;
+        faceA = (now - fadeT) / fadeMs > 0.5 ? faceB : faceA;
+        faceB = n;
+        fadeT = now;
+        fadeMs = Math.min(70, Math.max(1, ms));
+      }
+      const ringFor = (dx, dy) => RING[Math.round(((Math.atan2(-dy, dx) + Math.PI * 2) % (Math.PI * 2)) / (Math.PI / 8)) % 16];
+
+      const toUv = (x, y) => {
+        const r = canvas.getBoundingClientRect();
+        return [((x - r.left) / r.width - 0.5) * OVER + 0.5, ((y - r.top) / r.height - 0.5) * OVER + 0.5];
+      };
+      const solid = (u, v) => Boolean(alphaMap && u >= 0 && v >= 0 && u < 1 && v < 1 && alphaMap[(((v * 128) | 0) * 128 + ((u * 128) | 0)) * 4 + 3] > 40);
+
+      addEventListener('pointermove', (e) => {
+        const now = performance.now();
+        const dx = e.clientX - lastX, dy = e.clientY - lastY;
+        lastX = e.clientX; lastY = e.clientY;
+        [pu, pv] = toUv(e.clientX, e.clientY);
+        if (!awake) { awake = true; nextBlink = now + 1600; }
+        onHead = solid(pu, pv);
+        const z = onHead ? zoneAt(pu, pv) : null;
+        if (z !== zone) { zone = z; zoneSince = now; }
+        wrap.style.cursor = pressed ? 'grabbing' : onHead ? 'grab' : '';
+        if (onHead && !pressed) poke(pu, pv, dx * 0.00035, dy * 0.00035, 0.07);
+        if (pressed && brush) {
+          let px = pu - brush.u, py = pv - brush.v;
+          const L = Math.hypot(px, py), lim = 0.24;
+          if (L > 0) { const k = (lim * (1 - Math.exp(-L / lim))) / L; px *= k; py *= k; }
+          brush.px = px; brush.py = py;
+        }
+      });
+
+      wrap.addEventListener('pointerdown', (e) => {
+        const now = performance.now(), [u, v] = toUv(e.clientX, e.clientY);
+        if (!solid(u, v)) return;
+        pressed = true; downAt = now; downU = u; downV = v;
+        takeHold(u, v);
+        moodFace = null;
+        wrap.setPointerCapture(e.pointerId);
+        e.preventDefault();
+      });
+
+      function release() {
+        if (!pressed || !brush) return;
+        const now = performance.now(), L = Math.hypot(brush.px, brush.py), z = zoneAt(downU, downV), held = now - downAt;
+        pressed = false; brush = null;
+        wrap.style.cursor = onHead ? 'grab' : '';
+        if (L < 0.03 && held < 380) {
+          if (z === 'hair') hairI = hairI + 1 >= HAIRS.length ? -1 : hairI + 1;
+          else {
+            moodFace = ZONES.tap[z];
+            moodUntil = now + 1100;
+            poke(downU, downV, 0, 0.5, 0.06);
+          }
+          return;
+        }
+        moodFace = L > 0.22 ? 'dizzy' : L > 0.1 ? 'scrunch' : 'deadpan';
+        moodUntil = now + 700 + L * 2800;
+      }
+      addEventListener('pointerup', release);
+      addEventListener('pointercancel', release);
+
+      document.querySelectorAll('.contact-btn').forEach((b) => {
+        b.addEventListener('pointerenter', () => { moodFace = 'hearts'; moodUntil = performance.now() + 1e7; });
+        b.addEventListener('pointerleave', () => { moodFace = 'grin'; moodUntil = performance.now() + 700; });
+      });
+
+      new ResizeObserver(() => {
+        const r = Math.min(devicePixelRatio || 1, 2), b = canvas.getBoundingClientRect();
+        canvas.width = b.width * r; canvas.height = b.height * r;
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }).observe(canvas);
+
+      function frame(now) {
+        requestAnimationFrame(frame);
+        const dt = Math.min(0.04, (now - last) / 1000);
+        last = now;
+        if (!ready) return;
+
+        let want = 'rest';
+        const pull = brush ? Math.hypot(brush.px, brush.py) : 0;
+        if (pressed) want = pull > 0.24 ? 'scared' : pull > 0.1 ? 'ouch' : 'shock';
+        else if (moodFace && now < moodUntil) want = moodFace;
+        else if (zone && now - zoneSince > 80 && ZONES.hover[zone]) want = ZONES.hover[zone];
+        setFace(want, want === 'rest' ? 110 : 90);
+
+        if (logical === 'rest') {
+          if (!awake) setEye('closed', 200);
+          else if (blinkStep >= 0) {
+            const s = ((now - blinkT) / 62) | 0;
+            if (s !== blinkStep) {
+              blinkStep = s;
+              if (s === 0 || s === 2) setEye('half', 20);
+              else if (s === 1) setEye('closed', 20);
+              else blinkStep = -1;
+            }
+          } else {
+            const tx = pu - 0.5, ty = pv - 0.46;
+            setEye(Math.hypot(tx, ty) < 0.13 ? 'rest' : ringFor(tx, ty), 50);
+            if (now > nextBlink) {
+              blinkStep = 0; blinkT = now; setEye('half', 20);
+              nextBlink = now + 2200 + Math.random() * 3400;
+            }
+          }
+        }
+
+        if (logical !== 'rest') show(logical, logicalMs, now);
+        else if (hairI >= 0) show(HAIRS[hairI], 70, now);
+        else show(fileOf(eyeNow), eyeNowMs, now);
+
+        const tx = (pressed && brush ? brush.px * 0.16 : awake ? (pu - 0.5) * 0.012 : 0) + Math.sin(now * 0.0009) * 0.0015;
+        const ty = (pressed && brush ? brush.py * 0.16 : awake ? (pv - 0.46) * 0.008 : 0) + Math.sin(now * 0.0013) * 0.0022;
+        lvX += ((tx - leanX) * 70 - lvX * 8) * dt;
+        lvY += ((ty - leanY) * 70 - lvY * 8) * dt;
+        leanX += lvX * dt; leanY += lvY * dt;
+
+        simLeft += dt;
+        let steps = 0;
+        while (simLeft >= H && steps < 9) { step(H); simLeft -= H; steps++; }
+        if (steps === 9) simLeft = 0;
+
+        for (let j = 0; j < M; j++)
+          for (let i = 0; i < M; i++) {
+            const k = j * M + i, edge = i === 0 || j === 0 || i === N || j === N;
+            sx[k] = edge ? ux[k] : (ux[k] * 4 + ux[k - 1] + ux[k + 1] + ux[k - M] + ux[k + M]) / 8;
+            sy[k] = edge ? uy[k] : (uy[k] * 4 + uy[k - 1] + uy[k + 1] + uy[k - M] + uy[k + M]) / 8;
+          }
+        untangle();
+
+        for (let k = 0, o = 0; k < count; k++) {
+          dyn[o++] = sx[k]; dyn[o++] = sy[k];
+          const r = k % M, c = (k / M) | 0;
+          let shVal = 1;
+          if (r > 0 && r < N && c > 0 && c < N)
+            shVal = Math.max(0.86, Math.min(1.16, 1 - (sx[k + 1] - sx[k - 1] + (sy[k + M] - sy[k - M])) * 1.8));
+          dyn[o++] = shVal;
+        }
+        gl.bindBuffer(gl.ARRAY_BUFFER, dynBuf);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, dyn);
+
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, tex[faceA] || tex.rest);
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, tex[faceB] || tex.rest);
+        gl.uniform1f(U.fade, Math.min(1, (now - fadeT) / fadeMs));
+        gl.uniform2f(U.lean, leanX, leanY);
+        gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+      }
+
+      (async () => {
+        const base = await load('rest');
+        if (!base) return;
+        upload('rest', base);
+        hitMap(base);
+        const fallback = document.getElementById('faceFallback');
+        if (fallback) fallback.style.visibility = 'hidden';
+        ready = true;
+        requestAnimationFrame(frame);
+        const names = Object.keys(IDS).filter((n) => n !== 'rest');
+        for (const n of names) {
+          const img = await load(n);
+          if (img) upload(n, img);
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
